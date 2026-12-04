@@ -1,10 +1,11 @@
 // use prisma-8
+
 model User {
-    id       Int              @id @default(autoincrement())
-    email    String           @unique
-    password String
-    posts    Post[]
-    sessions RefreshSession[]
+    id           Int              @id @default(autoincrement())
+    email        String           @unique
+    passwordHash String
+    posts        Post[]
+    sessions     RefreshSession[]
 }
 
 model Post {
@@ -24,10 +25,10 @@ model Category {
 }
 
 model RefreshSession {
-    id        Int      @id @default(autoincrement())
+    id        Int               @id @default(autoincrement())
     userId    Int
-    tokenHash String   @unique
-    expiresAt DateTime
-    createdAt DateTime @default(now())
-    user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+    tokenHash String            @unique
+    expiresAt TimestamptzJsDate
+    createdAt TimestamptzJsDate @default(now())
+    user      User              @relation(fields: [userId], references: [id], onDelete: Cascade)
 }

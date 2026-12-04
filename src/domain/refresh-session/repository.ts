@@ -3,14 +3,14 @@ import type { RefreshSession } from "./entity.js";
 export type NewRefreshSession = Omit<RefreshSession, "id" | "createdAt">;
 
 export interface RotateRefreshSession {
-    oldHash: string;
-    newHash: string;
-    expiresAt: Temporal.Instant;
+	oldHash: string;
+	newHash: string;
+	expiresAt: Date;
 }
 
 export interface RefreshSessionRepository {
-    create(session: NewRefreshSession): Promise<void>;
-    getByHash(tokenHash: string): Promise<RefreshSession | null>;
-    rotate(data: RotateRefreshSession): Promise<boolean>;
-    deleteByHash(tokenHash: string): Promise<void>;
+	create(data: NewRefreshSession): Promise<void>;
+	getByHash(hash: string): Promise<RefreshSession | null>;
+	rotate(data: RotateRefreshSession): Promise<boolean>;
+	deleteByHash(hash: string): Promise<void>;
 }

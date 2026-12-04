@@ -1,8 +1,16 @@
-import type { Post } from "./entity.js";
+import type { Post, PostWithRelations } from "./entity.js";
+
+export type NewPost = Omit<Post, "id">;
+
+export interface PostFilter {
+	categoryName?: string | undefined;
+	take?: number | undefined;
+	categoryId?: number | undefined;
+}
 
 export interface PostRepository {
-    getAll(categoryName?: string, take?: number, categoryId?: number): Promise<Post[]>;
-    getById(id: number): Promise<Post | null>;
-    getByAuthorId(authorId: number): Promise<Post[]>;
-    addPost(post: Omit<Post, "id" | "category" | "author">): Promise<Post>;
+	getAll(filter?: PostFilter): Promise<PostWithRelations[]>;
+	getById(id: number): Promise<PostWithRelations | null>;
+	getByAuthorId(authorId: number): Promise<PostWithRelations[]>;
+	create(data: NewPost): Promise<PostWithRelations>;
 }

@@ -1,12 +1,9 @@
-import 'dotenv/config';
-import 'temporal-polyfill/global';
-import postgres from '@prisma/orm-postgres/runtime';
-import type { Contract } from './contract.d';
-import contractJson from './contract.json' with { type: 'json' };
+import postgres, { type PostgresClient } from "@prisma/orm-postgres/runtime";
+import type { Contract } from "./contract.d";
+import contractJson from "./contract.json" with { type: "json" };
 
-export const db = postgres<Contract>({
-    contractJson,
-    url: process.env['DATABASE_URL']!,
-});
+export type Database = PostgresClient<Contract>;
 
-export type Database = typeof db;
+export function createDb(url: string): Database {
+	return postgres<Contract>({ contractJson, url });
+}
