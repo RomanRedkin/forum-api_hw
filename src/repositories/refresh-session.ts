@@ -1,30 +1,31 @@
 import type { RefreshSessionRepository } from "../domain/refresh-session/repository.js";
 import type { Database } from "../prisma/db.js";
 
-export function createRefreshSessionRepository(db: Database): RefreshSessionRepository {
-    return {
-        async create(session) {
-            await db.orm.public.RefreshSession.create({
-                userId: session.userId,
-                tokenHash: session.tokenHash,
-                expiresAt: session.expiresAt,
-            });
-        },
+export function createRefreshSessionRepository(
+	database: Database,
+): RefreshSessionRepository {
+	return {
+		async create(data) {
+			await database.orm.public.RefreshSession.create(data);
+		},
 
-        async getByHash(tokenHash) {
-            return await db.orm.public.RefreshSession.where({ tokenHash }).first();
-        },
+		async getByHash(hash) {
+			return database.orm.public.RefreshSession.where({
+				tokenHash: hash,
+			}).first();
+		},
 
-        async rotate({ oldHash, newHash, expiresAt }) {
-            const updated = await db.orm.public.RefreshSession.where({ tokenHash: oldHash }).update({
-                tokenHash: newHash,
-                expiresAt,
-            });
-            return updated !== null;
-        },
+		async rotate({ oldHash, newHash, expiresAt }) {
+			const changed = await database.orm.public.RefreshSession.where({
+				tokenHash: oldHash,
+			}).update({ tokenHash: newHash, expiresAt });
+			return changed !== null;
+		},
 
-        async deleteByHash(tokenHash) {
-            await db.orm.public.RefreshSession.where({ tokenHash }).delete();
-        },
-    };
+		async deleteByHash(hash) {
+			await database.orm.public.RefreshSession.where({
+				tokenHash: hash,
+			}).delete();
+		},
+	};
 }

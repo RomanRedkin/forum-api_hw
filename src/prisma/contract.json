@@ -171,14 +171,14 @@
               "createdAt": {
                 "nullable": false,
                 "type": {
-                  "codecId": "pg/timestamptz-temporal@1",
+                  "codecId": "pg/timestamptz-date@1",
                   "kind": "scalar"
                 }
               },
               "expiresAt": {
                 "nullable": false,
                 "type": {
-                  "codecId": "pg/timestamptz-temporal@1",
+                  "codecId": "pg/timestamptz-date@1",
                   "kind": "scalar"
                 }
               },
@@ -260,7 +260,7 @@
                   "kind": "scalar"
                 }
               },
-              "password": {
+              "passwordHash": {
                 "nullable": false,
                 "type": {
                   "codecId": "pg/text@1",
@@ -308,8 +308,8 @@
                 "id": {
                   "column": "id"
                 },
-                "password": {
-                  "column": "password"
+                "passwordHash": {
+                  "column": "passwordHash"
                 }
               },
               "namespaceId": "public",
@@ -457,7 +457,7 @@
             "RefreshSession": {
               "columns": {
                 "createdAt": {
-                  "codecId": "pg/timestamptz-temporal@1",
+                  "codecId": "pg/timestamptz-date@1",
                   "dataType": "pg/timestamptz",
                   "default": {
                     "expression": "now()",
@@ -466,7 +466,7 @@
                   "nullable": false
                 },
                 "expiresAt": {
-                  "codecId": "pg/timestamptz-temporal@1",
+                  "codecId": "pg/timestamptz-date@1",
                   "dataType": "pg/timestamptz",
                   "nullable": false
                 },
@@ -551,7 +551,7 @@
                   },
                   "nullable": false
                 },
-                "password": {
+                "passwordHash": {
                   "codecId": "pg/text@1",
                   "dataType": "pg/text",
                   "nullable": false
@@ -578,7 +578,7 @@
         "kind": "postgres-schema"
       }
     },
-    "storageHash": "bfcd1eb77bfbb7619dedac13ab896ad74e903232bd0dabac30635f6179858a85"
+    "storageHash": "3a842f8bba6faaef6facb4951018ffb128591f15836667f33f80ffe7e82f9dd1"
   },
   "capabilities": {
     "postgres": {
